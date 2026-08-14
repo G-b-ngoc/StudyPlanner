@@ -1,0 +1,10 @@
+{
+    "name": "StudyPlanner",
+    "short_name": "StudyPlanner",
+    "description": "Ứng dụng quản lý lịch học và kế hoạch học tập",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#f5f7fb",
+    "theme_color": "#4f46e5",
+    "orientation": "portrait"
+}

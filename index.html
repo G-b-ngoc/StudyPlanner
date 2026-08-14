@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyPlanner</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+
+            <div>
+                <h2>StudyPlanner</h2>
+                <span>Quản lý việc học</span>
+            </div>
+        </div>
+
+
+        <nav class="menu">
+
+            <button class="menu-item active" data-page="home">
+                <span>🏠</span>
+                <span>Trang chủ</span>
+            </button>
+
+            <button class="menu-item" data-page="schedule">
+                <span>📅</span>
+                <span>Thời khóa biểu</span>
+            </button>
+
+            <button class="menu-item" data-page="statistics">
+                <span>📊</span>
+                <span>Thống kê</span>
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button id="themeBtn" class="menu-item">
+                <span>🌙</span>
+                <span>Dark mode</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div>
+                <h1 id="pageTitle">Hôm nay</h1>
+                <p id="todayText"></p>
+            </div>
+
+            <button id="addBtn" class="add-btn">
+                ＋ Thêm lịch học
+            </button>
+
+        </header>
+
+
+        <!-- ================= HOME ================= -->
+
+        <section id="homePage" class="page active-page">
+
+            <div class="welcome">
+
+                <div>
+                    <h2>Xin chào 👋</h2>
+
+                    <p>
+                        Hãy hoàn thành từng mục tiêu nhỏ hôm nay!
+                    </p>
+                </div>
+
+                <div class="progress-container">
+
+                    <span id="progressText">
+                        0%
+                    </span>
+
+                    <div class="progress">
+                        <div id="progressBar"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-header">
+
+                <h2>Lịch học hôm nay</h2>
+
+                <span id="todayCount">
+                    0 lịch
+                </span>
+
+            </div>
+
+
+            <div id="todayList" class="schedule-list">
+
+                <!-- JavaScript sẽ tạo dữ liệu ở đây -->
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= SCHEDULE ================= -->
+
+        <section id="schedulePage" class="page">
+
+            <div class="calendar-header">
+
+                <button id="prevDay">←</button>
+
+                <div>
+                    <h2 id="selectedDateText"></h2>
+                </div>
+
+                <button id="nextDay">→</button>
+
+            </div>
+
+
+            <div id="scheduleList" class="schedule-list">
+
+                <!-- JavaScript -->
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section id="statisticsPage" class="page">
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>📚</span>
+
+                    <div>
+                        <p>Tổng lịch học</p>
+                        <h2 id="totalTasks">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <span>✅</span>
+
+                    <div>
+                        <p>Đã hoàn thành</p>
+                        <h2 id="completedTasks">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <span>⏳</span>
+
+                    <div>
+                        <p>Chưa hoàn thành</p>
+                        <h2 id="pendingTasks">0</h2>
+                    </div>
+                </div>
+
+
+                <div class="stat-card">
+                    <span>📈</span>
+
+                    <div>
+                        <p>Tiến độ</p>
+                        <h2 id="statProgress">0%</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="subject-stat">
+
+                <h2>Thống kê theo môn</h2>
+
+                <div id="subjectStats"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ================= MODAL ================= -->
+
+    <div id="modal" class="modal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 id="modalTitle">
+                    Thêm lịch học
+                </h2>
+
+                <button id="closeModal">
+                    ✕
+                </button>
+
+            </div>
+
+
+            <form id="scheduleForm">
+
+                <input type="hidden" id="editId">
+
+
+                <label>
+                    Môn học
+                </label>
+
+                <input
+                    type="text"
+                    id="subject"
+                    placeholder="Ví dụ: Tin học"
+                    required
+                >
+
+
+                <label>
+                    Ngày học
+                </label>
+
+                <input
+                    type="date"
+                    id="date"
+                    required
+                >
+
+
+                <div class="two-input">
+
+                    <div>
+
+                        <label>
+                            Bắt đầu
+                        </label>
+
+                        <input
+                            type="time"
+                            id="startTime"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label>
+                            Kết thúc
+                        </label>
+
+                        <input
+                            type="time"
+                            id="endTime"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <label>
+                    Nội dung học
+                </label>
+
+                <input
+                    type="text"
+                    id="content"
+                    placeholder="Ví dụ: Binary Search"
+                    required
+                >
+
+
+                <label>
+                    Ghi chú
+                </label>
+
+                <textarea
+                    id="note"
+                    placeholder="Những điều cần nhớ..."
+                ></textarea>
+
+
+                <label>
+                    Màu môn học
+                </label>
+
+                <select id="color">
+
+                    <option value="blue">
+                        🔵 Xanh
+                    </option>
+
+                    <option value="red">
+                        🔴 Đỏ
+                    </option>
+
+                    <option value="green">
+                        🟢 Xanh lá
+                    </option>
+
+                    <option value="orange">
+                        🟠 Cam
+                    </option>
+
+                    <option value="purple">
+                        🟣 Tím
+                    </option>
+
+                </select>
+
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+                    💾 Lưu lịch học
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="app.js"></script>
+
+</body>
+</html>
