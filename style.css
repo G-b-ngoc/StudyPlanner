@@ -1085,3 +1085,64 @@ body.dark .complete-btn {
     }
 
 }
+/* ================= AUTHENTICATION STYLES ================= */
+
+.hidden {
+    display: none !important;
+}
+
+.user-profile {
+    padding: 12px;
+    background: var(--primary-light);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.user-email {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--primary);
+    word-break: break-all;
+}
+
+.logout-btn {
+    background: var(--danger);
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    opacity: 0.9;
+}
+
+.auth-error {
+    color: var(--danger);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.auth-toggle-text {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.auth-toggle-text a {
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 5px;
+}
+
+.auth-toggle-text a:hover {
+    text-decoration: underline;
+}
