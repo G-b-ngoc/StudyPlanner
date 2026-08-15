@@ -8,6 +8,13 @@
 
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
+
+    <!-- Favicon cho Trình duyệt -->
+    <link rel="icon" type="Logo-wed&app.png" href="logo.png">
+
+    <!-- App Icon khi lưu ra Màn hình chính iPhone -->
+    <link rel="apple-touch-icon" href="Logo-wed&app.png">
+
     <!-- Supabase JS Client SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -19,7 +26,8 @@
     <aside class="sidebar">
 
         <div class="logo">
-            <div class="logo-icon">📚</div>
+            <!-- <div class="logo-icon">📚</div> -->
+            <img src="Logo-wed&app.png" alt="StudyPlanner" style="width: 40px; height: 40px; border-radius: 10px;">
 
             <div>
                 <h2>StudyPlanner</h2>
@@ -259,7 +267,7 @@
                 <input
                     type="text"
                     id="subject"
-                    placeholder="Ví dụ: Tin học"
+                    placeholder="Ví dụ: Toán, Lý, Tin,..."
                     required
                 >
 
